@@ -1,0 +1,207 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0f1e, #0d1b2a, #1a1040);
+  display: flex;
+  justify-content: center;
+  padding: 30px 16px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  color: #e2e8f0;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Summary */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.card {
+  background: #1e1e2e;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  border-top: 3px solid;
+}
+
+.card p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card.balance { border-color: #a78bfa; }
+.card.balance h2 { color: #a78bfa; }
+.card.income { border-color: #4ade80; }
+.card.income h2 { color: #4ade80; }
+.card.expense { border-color: #f87171; }
+.card.expense h2 { color: #f87171; }
+
+/* Chart */
+.chart-section, .add-section, .history-section {
+  background: #1e1e2e;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.section-label {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.bar-label { color: #94a3b8; width: 90px; flex-shrink: 0; }
+.bar-track { flex: 1; background: #2a2a3e; border-radius: 4px; height: 8px; }
+.bar-fill { height: 100%; border-radius: 4px; background: #a78bfa; transition: width 0.4s ease; }
+.bar-val { color: #a78bfa; font-size: 12px; font-weight: 600; width: 60px; text-align: right; }
+
+/* Form */
+.type-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.toggle {
+  flex: 1;
+  background: #2a2a3e;
+  color: #94a3b8;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle.active.income-type { background: #0a2a1a; color: #4ade80; border-color: #4ade80; }
+.toggle.active.expense-type { background: #2a0a0a; color: #f87171; border-color: #f87171; }
+.toggle.active { background: #3a2a5e; color: #a78bfa; border-color: #a78bfa; }
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+input, select {
+  flex: 1;
+  background: #2a2a3e;
+  border: 1px solid #3a3a5e;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #e2e8f0;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus { border-color: #a78bfa; }
+
+.form-row button {
+  background: #a78bfa;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form-row button:hover { background: #9333ea; }
+
+/* History */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #3a3a5e;
+  color: #64748b;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+.tx-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #2a2a3e;
+  border-radius: 12px;
+  padding: 12px 14px;
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.tx-icon { font-size: 22px; }
+.tx-info { flex: 1; }
+.tx-desc { color: #e2e8f0; font-size: 14px; font-weight: 500; }
+.tx-meta { color: #64748b; font-size: 12px; }
+.tx-amount { font-size: 15px; font-weight: 700; }
+.tx-amount.income { color: #4ade80; }
+.tx-amount.expense { color: #f87171; }
+
+.tx-delete {
+  background: transparent;
+  border: none;
+  color: #475569;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.tx-delete:hover { color: #ef4444; }
+
+.empty { text-align: center; color: #475569; padding: 20px; font-size: 14px; }
